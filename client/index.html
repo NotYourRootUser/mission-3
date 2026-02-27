@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Mock Interviewer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="header">
+      <img src="logo.png" alt="Turners Cars Logo" class="header-logo" />
+      <h1>AI Mock Interviewer</h1>
+    </div>
+    <div class="container">
+      <!-- Job Title Input -->
+      <div class="job-title-section">
+        <label for="jobTitle">Job Title:</label>
+        <input type="text" id="jobTitle" placeholder="e.g. Junior Developer" />
+      </div>
+
+      <!-- Conversation Display -->
+      <div class="conversation-box" id="conversationBox"></div>
+
+      <!-- User Response Section -->
+      <div class="response-section">
+        <input
+          type="text"
+          id="userResponse"
+          placeholder="Type your response here..."
+        />
+        <button id="submitBtn" onclick="submitResponse()">Submit</button>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
