@@ -1,0 +1,143 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f2f2f2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.header {
+  width: 100%;
+  background-color: #0057a8;
+  padding: 15px 30px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.header-logo {
+  height: 45px;
+  margin-right: 20px;
+  background-color: white;
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+
+.container {
+  background-color: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  width: 650px;
+  max-width: 90%;
+}
+
+.job-title-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.job-title-section label {
+  font-weight: bold;
+  color: #333;
+  white-space: nowrap;
+}
+
+.job-title-section input {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #0057a8;
+  border-radius: 4px;
+  font-size: 14px;
+  outline: none;
+}
+
+.job-title-section input:focus {
+  border-color: #003d7a;
+}
+
+.conversation-box {
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  padding: 15px;
+  height: 320px;
+  overflow-y: auto;
+  margin-bottom: 20px;
+  background-color: #fafafa;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.response-section {
+  display: flex;
+  gap: 10px;
+}
+
+.response-section input {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #0057a8;
+  border-radius: 4px;
+  font-size: 14px;
+  outline: none;
+}
+
+.response-section input:focus {
+  border-color: #003d7a;
+}
+
+.response-section button {
+  padding: 10px 24px;
+  background-color: #0057a8;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.response-section button:hover {
+  background-color: #003d7a;
+}
+
+.message {
+  padding: 10px 14px;
+  border-radius: 6px;
+  max-width: 80%;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.interviewer {
+  background-color: #f0f5ff;
+  border-left: 4px solid #0057a8;
+  align-self: flex-start;
+  color: #333;
+}
+
+.user {
+  background-color: #0057a8;
+  color: white;
+  align-self: flex-end;
+}
