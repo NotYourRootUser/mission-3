@@ -1,16 +1,19 @@
-import express from "express";
-import dotenv from "dotenv";
-import cors from "cors";
-import { GoogleGenAI, ThinkingLevel } from "@google/genai";
+const express = require("express");
+const dotenv = require("dotenv");
+const cors = require("cors");
+const { GoogleGenAI, ThinkingLevel } = require("@google/genai");
 dotenv.config();
+// const { submitResponse } = require("../../client/script.js");
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+const apiKey = process.env.GEMINI_API_KEY;
+
 const app = express();
 app.use(express.json());
 
 app.use(cors());
 
-async function main() {
+async function responseFromAi() {
   const response = await ai.models.generateContent({
     model: "gemini-3-flash-preview",
     contents:
@@ -24,19 +27,29 @@ async function main() {
   console.log(response.text);
 }
 
-main();
+responseFromAi();
 
 app.post("/api/interview", async (req, res) => {
   const { jobTitle, conversation } = req.body;
 
-  if (!jobTitle) {
+  if (jobTitle === undefined) {
     return res.status(400).json({ error: "Job title is required!" });
+  }
+
+  if (typeof jobTitle !== "string") {
+    return res
+      .status(400)
+      .json({ error: "Error! Enter a job title that isn't a number!" });
+  }
+
+  if (!jobTitle.trim()) {
+    return res.status(400).json({ error: "Job title cannot be empty!" });
   }
 
   try {
     const response = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
-      contents: `You are interviewing a candidate for the position of ${jobTitle}. Here is the conversation so far:\n\n${conversation
+      contents: `You are interviewing a candidate for the position of ${jobTitle}. Ask the user one question at a time and wait for the user's response before asking the next question. Adjust your response to each question based on the answers the user gives you. Start with saying 'Tell me about yourself'. Here is the conversation so far:\n\n${conversation
         .map((msg) => `${msg.sender}: ${msg.message}`)
         .join("\n")}\n\nAsk the next question to the candidate.`,
       config: {
