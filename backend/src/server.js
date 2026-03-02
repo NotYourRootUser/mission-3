@@ -3,7 +3,6 @@ const dotenv = require("dotenv");
 const cors = require("cors");
 const { GoogleGenAI, ThinkingLevel } = require("@google/genai");
 dotenv.config();
-// const { submitResponse } = require("../../client/script.js");
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 const apiKey = process.env.GEMINI_API_KEY;
@@ -12,6 +11,7 @@ const app = express();
 app.use(express.json());
 
 app.use(cors());
+app.use(express.static("client"));
 
 async function responseFromAi() {
   const response = await ai.models.generateContent({
@@ -50,7 +50,7 @@ app.post("/api/interview", async (req, res) => {
     const response = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
       contents: `You are interviewing a candidate for the position of ${jobTitle}. Ask the user one question at a time and wait for the user's response before asking the next question. Adjust your response to each question based on the answers the user gives you. Start with saying 'Tell me about yourself'. Here is the conversation so far:\n\n${conversation
-        .map((msg) => `${msg.sender}: ${msg.message}`)
+        .map((msg) => `${msg.role}: ${msg.content}`)
         .join("\n")}\n\nAsk the next question to the candidate.`,
       config: {
         thinkingConfig: {
