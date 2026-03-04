@@ -17,6 +17,13 @@ conversational AI interviewer powered by Google Gemini.
 ## File Structure
 
 ```
+backend/
+└── src/
+    ├── server.js           # Express server and API routes
+    ├── geminiService.js    # Gemini AI interview logic
+    ├── package.json        # Backend dependencies
+    └── package-lock.json
+
 client/
 ├── index.html      # Main HTML structure and layout
 ├── style.css       # Turners branded styling
@@ -54,6 +61,6 @@ http://localhost:3000/api/interview
 
 ## Team
 
-- **Hayley** - Frontend (this folder)
+- **Hayley** - Frontend 
 - **Lharyzza** - Backend / API Server
 - **Justin** - Google Gemini AI Integration
