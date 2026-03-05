@@ -1,4 +1,4 @@
-const { generateInterviewResponse } = require("./geminiService");
+const { generateInterviewResponse } = require("./services/geminiService");
 const express = require("express");
 const dotenv = require("dotenv");
 const cors = require("cors");
