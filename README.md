@@ -1,4 +1,4 @@
-# Turners AI Mock Interviewer - Frontend
+# Turners AI Mock Interviewer 
 
 ## Overview
 
